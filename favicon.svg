@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Fotogram">
+  <rect width="64" height="64" rx="14" fill="#ff6b4a"/>
+  <circle cx="32" cy="34" r="14" fill="none" stroke="#fff" stroke-width="4"/>
+  <circle cx="32" cy="34" r="6" fill="#fff"/>
+  <rect x="40" y="16" width="10" height="8" rx="2" fill="#fff"/>
+</svg>
