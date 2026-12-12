@@ -236,10 +236,13 @@ a {
 
   .main-content h1 {
     margin-top: 2rem;
+    padding: 0 1rem;
+    font-size: 1.75rem;
   }
 
   .main-content h2 {
     margin-bottom: 2rem;
+    padding: 0 1rem;
   }
 
   .gallery-grid {
