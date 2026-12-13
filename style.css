@@ -18,6 +18,10 @@
   padding: 0;
 }
 
+html {
+  overflow-x: hidden;
+}
+
 body {
   min-height: 100vh;
   display: flex;
@@ -26,6 +30,7 @@ body {
   font-family: var(--font);
   background-color: #000;
   color: var(--text);
+  overflow-x: hidden;
 }
 
 img {
@@ -166,6 +171,8 @@ a {
 
 .overlay-box {
   width: min(100%, 720px);
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
   padding: 1.25rem 1.5rem 1.5rem;
   border-radius: 28px;
   background-color: var(--bg);
@@ -209,7 +216,7 @@ a {
 
 .overlay-image-wrap img {
   width: 100%;
-  max-height: 60vh;
+  max-height: min(55vh, 520px);
   object-fit: contain;
   border-radius: 20px;
   background: #000;
@@ -245,8 +252,8 @@ a {
   letter-spacing: 0.04em;
 }
 
-/* Mobile: single column, large thumbs filling most of the width */
-@media (max-width: 700px) {
+/* Phone + tablet: Figma mobile — one vertical column, large square thumbs */
+@media (max-width: 900px) {
   .page-header .content-width {
     height: 60px;
   }
@@ -258,8 +265,8 @@ a {
   .main-content h1 {
     margin-top: 2rem;
     margin-bottom: 2rem;
-    padding: 0 1rem;
-    font-size: 1.75rem;
+    padding: 0 0.5rem;
+    font-size: clamp(1.5rem, 6vw, 2rem);
   }
 
   .gallery-grid {
@@ -269,7 +276,8 @@ a {
   }
 
   .gallery-item {
-    width: min(100%, 343px);
+    width: 100%;
+    max-width: 560px;
   }
 
   .gallery-item img {
@@ -280,8 +288,14 @@ a {
   }
 
   .overlay-box {
-    width: min(100%, 343px);
-    padding: 1.25rem 1rem;
+    width: min(100%, 420px);
+    max-height: calc(100vh - 2rem);
+    overflow: auto;
+    padding: 1rem;
+  }
+
+  .overlay-image-wrap img {
+    max-height: min(45vh, 360px);
   }
 
   .overlay-controls {
@@ -294,8 +308,8 @@ a {
   }
 }
 
-/* Mid widths: keep ~5–6 columns without tiny thumbs */
-@media (min-width: 701px) and (max-width: 1199px) {
+/* Mid desktop: ~5 columns, no tiny thumbs */
+@media (min-width: 901px) and (max-width: 1199px) {
   :root {
     --thumb-size: 180px;
   }
