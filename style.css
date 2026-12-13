@@ -6,7 +6,7 @@
   --accent: #fd5b4f;
   --btn: #201317;
   --btn-hover: #341b22;
-  --page-width: 1200px;
+  --page-width: 1440px;
   --font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -40,7 +40,7 @@ a {
   display: none !important;
 }
 
-/* Centered content column (logo, text, gallery, footer text) */
+/* Shared content column: logo, titles, gallery, footer (max 1440, centered) */
 .content-width {
   width: 100%;
   max-width: var(--page-width);
@@ -50,7 +50,7 @@ a {
   padding-right: 20px;
 }
 
-/* Header bar full width; logo stays inside centered column */
+/* Header bar can be full width; logo sits left inside the column */
 .page-header {
   width: 100%;
   background-color: var(--header);
@@ -59,7 +59,7 @@ a {
 .page-header .content-width {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   height: 80px;
 }
 
@@ -79,15 +79,11 @@ a {
   font-weight: 800;
 }
 
-/* Main must align-self center so flex column does not stretch it full width */
+/* Main uses the same .content-width class; align-self keeps the column centered */
 .main-content {
-  width: 100%;
-  max-width: var(--page-width);
-  margin-left: auto;
-  margin-right: auto;
-  padding: 0 20px 3rem;
   flex: 1 1 auto;
   align-self: center;
+  padding-bottom: 3rem;
 }
 
 .main-content h1 {
