@@ -6,8 +6,8 @@
   --accent: #fd5b4f;
   --btn: #201317;
   --btn-hover: #341b22;
-  --max: 1200px;
-  --page-width: 1440px;
+  /* Same limit for logo, main content and gallery */
+  --page-width: 1200px;
   --font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -110,7 +110,7 @@ a {
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-  max-width: var(--max);
+  width: 100%;
   margin: 0 auto;
 }
 
