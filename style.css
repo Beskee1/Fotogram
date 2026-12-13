@@ -7,6 +7,8 @@
   --btn: #201317;
   --btn-hover: #341b22;
   --page-width: 1440px;
+  --thumb-size: 220px;
+  --gallery-gap: 16px;
   --font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -40,7 +42,7 @@ a {
   display: none !important;
 }
 
-/* Shared content column: logo, titles, gallery, footer (max 1440, centered) */
+/* Shared content column: logo, title, gallery, footer (max 1440, centered) */
 .content-width {
   width: 100%;
   max-width: var(--page-width);
@@ -50,7 +52,7 @@ a {
   padding-right: 20px;
 }
 
-/* Header bar can be full width; logo sits left inside the column */
+/* Header bar full width; logo left inside the 1440 column */
 .page-header {
   width: 100%;
   background-color: var(--header);
@@ -79,7 +81,6 @@ a {
   font-weight: 800;
 }
 
-/* Main uses the same .content-width class; align-self keeps the column centered */
 .main-content {
   flex: 1 1 auto;
   align-self: center;
@@ -88,24 +89,18 @@ a {
 
 .main-content h1 {
   margin-top: 4rem;
+  margin-bottom: 3rem;
   text-align: center;
   font-size: clamp(2rem, 5vw, 3.5rem);
   font-weight: 800;
 }
 
-.main-content h2 {
-  margin: 0.5rem 0 3rem;
-  text-align: center;
-  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
-  font-weight: 700;
-  color: var(--muted);
-}
-
+/* ~6 thumbnails per row at 1440px; incomplete last row stays centered */
 .gallery-grid {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 12px;
+  gap: var(--gallery-gap);
   width: 100%;
 }
 
@@ -114,24 +109,24 @@ a {
   border: 0;
   background: transparent;
   cursor: pointer;
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
   transition: transform 0.2s ease;
 }
 
 .gallery-item:hover,
 .gallery-item:focus-visible {
-  transform: scale(1.05);
+  transform: scale(1.04);
 }
 
 .gallery-item img {
-  width: 150px;
-  height: 150px;
+  width: var(--thumb-size);
+  height: var(--thumb-size);
   object-fit: cover;
-  border-radius: 10px;
+  border-radius: 12px;
 }
 
-/* Footer bar full width; text inside centered column */
+/* Footer bar full width; DA logo + copyright centered */
 .page-footer {
   width: 100%;
   margin-top: auto;
@@ -141,7 +136,23 @@ a {
   background-color: var(--header);
 }
 
-/* Overlay */
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.footer-logo {
+  width: 120px;
+  height: 40px;
+}
+
+.page-footer p {
+  font-size: 0.9rem;
+}
+
+/* Overlay: title + X, image, bottom prev / counter / next */
 .overlay {
   position: fixed;
   inset: 0;
@@ -150,12 +161,12 @@ a {
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  background: rgba(0, 0, 0, 0.75);
+  background: rgba(0, 0, 0, 0.8);
 }
 
 .overlay-box {
-  width: min(100%, 650px);
-  padding: 1.25rem;
+  width: min(100%, 720px);
+  padding: 1.25rem 1.5rem 1.5rem;
   border-radius: 28px;
   background-color: var(--bg);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
@@ -171,7 +182,7 @@ a {
 
 .overlay-header h3 {
   margin: 0;
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 700;
 }
 
@@ -229,11 +240,12 @@ a {
 }
 
 .overlay-counter {
-  min-width: 3rem;
+  min-width: 4rem;
   text-align: center;
   letter-spacing: 0.04em;
 }
 
+/* Mobile: single column, large thumbs filling most of the width */
 @media (max-width: 700px) {
   .page-header .content-width {
     height: 60px;
@@ -245,13 +257,9 @@ a {
 
   .main-content h1 {
     margin-top: 2rem;
-    padding: 0 1rem;
-    font-size: 1.75rem;
-  }
-
-  .main-content h2 {
     margin-bottom: 2rem;
     padding: 0 1rem;
+    font-size: 1.75rem;
   }
 
   .gallery-grid {
@@ -261,7 +269,7 @@ a {
   }
 
   .gallery-item {
-    width: min(100%, 280px);
+    width: min(100%, 343px);
   }
 
   .gallery-item img {
@@ -283,5 +291,12 @@ a {
   .nav-btn {
     width: 3rem;
     height: 3rem;
+  }
+}
+
+/* Mid widths: keep ~5–6 columns without tiny thumbs */
+@media (min-width: 701px) and (max-width: 1199px) {
+  :root {
+    --thumb-size: 180px;
   }
 }

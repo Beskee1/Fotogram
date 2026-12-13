@@ -82,7 +82,7 @@ function updateOverlay() {
   overlayImage.src = photo.src;
   overlayImage.alt = photo.alt;
   overlayTitle.textContent = photo.title;
-  overlayCounter.textContent = (currentIndex + 1) + "/" + photos.length;
+  overlayCounter.textContent = (currentIndex + 1) + " / " + photos.length;
 }
 
 function handleKeydown(event) {
