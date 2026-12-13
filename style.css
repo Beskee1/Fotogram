@@ -7,6 +7,7 @@
   --btn: #201317;
   --btn-hover: #341b22;
   --max: 1200px;
+  --page-width: 1440px;
   --font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -39,13 +40,28 @@ a {
   display: none !important;
 }
 
+/* Shared width limit (like developerakademie.com) */
+.content-width {
+  width: 100%;
+  max-width: var(--page-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
 /* Header: logo + brand name */
 .page-header {
   display: flex;
   align-items: center;
   height: 80px;
-  padding: 0 clamp(20px, 6vw, 140px);
   background-color: var(--header);
+}
+
+.page-header .content-width {
+  display: flex;
+  align-items: center;
+  height: 100%;
 }
 
 .brand {
@@ -67,9 +83,10 @@ a {
 /* Main titles + gallery */
 .main-content {
   width: 100%;
-  max-width: 1440px;
-  margin: 0 auto;
-  padding-bottom: 3rem;
+  max-width: var(--page-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 20px 3rem;
   flex: 1;
 }
 
@@ -95,7 +112,6 @@ a {
   gap: 12px;
   max-width: var(--max);
   margin: 0 auto;
-  padding: 0 20px;
 }
 
 .gallery-item {
@@ -123,7 +139,7 @@ a {
 /* Footer */
 .page-footer {
   margin-top: auto;
-  padding: 2rem 1rem;
+  padding: 2rem 0;
   text-align: center;
   color: var(--muted);
   background-color: var(--header);
@@ -227,7 +243,6 @@ a {
 @media (max-width: 700px) {
   .page-header {
     height: 60px;
-    padding: 0 20px;
   }
 
   .brand-name {
