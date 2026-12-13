@@ -6,18 +6,18 @@ const overlayCounter = document.getElementById("overlay-counter");
 const year = document.getElementById("year");
 
 const photos = [
-  { src: "img/mountain-lake.jpg", title: "Bergsee am Morgen", alt: "Ruhiger Bergsee mit Spiegelung der Gipfel" },
-  { src: "img/city-night.jpg", title: "Stadt bei Nacht", alt: "Beleuchtete Stadtstrasse in der Nacht" },
-  { src: "img/forest-path.jpg", title: "Waldweg", alt: "Sonniger Pfad durch einen gruenen Wald" },
-  { src: "img/ocean-wave.jpg", title: "Meereswelle", alt: "Brechende Welle am Strand" },
-  { src: "img/desert-dunes.jpg", title: "Wuestenduenen", alt: "Sandduenen in warmem Licht" },
-  { src: "img/snow-peak.jpg", title: "Schneegipfel", alt: "Verschneiter Berggipfel unter klarem Himmel" },
-  { src: "img/autumn-park.jpg", title: "Herbstpark", alt: "Parkweg mit buntem Herbstlaub" },
-  { src: "img/bridge-river.jpg", title: "Bruecke am Fluss", alt: "Bruecke ueber einen ruhigen Fluss" },
-  { src: "img/cafe-street.jpg", title: "Cafestrasse", alt: "Belebte Strasse mit Cafe-Terrasse" },
-  { src: "img/sunset-field.jpg", title: "Sonnenuntergang", alt: "Feldlandschaft im Abendlicht" },
-  { src: "img/old-library.jpg", title: "Alte Bibliothek", alt: "Regale mit Buechern in einer alten Bibliothek" },
-  { src: "img/harbor-boats.jpg", title: "Hafenboote", alt: "Boote im Hafen bei Tageslicht" }
+  { src: "img/mountain-trail.jpg", title: "Bergpfad", alt: "Gruener Berghang mit einem gewundenen Wanderweg unter Wolken" },
+  { src: "img/grain-field.jpg", title: "Getreidefeld", alt: "Weites goldenes Getreidefeld unter bewolktem Himmel" },
+  { src: "img/pier-waves.jpg", title: "Unter dem Pier", alt: "Blick unter einem Pier mit Betonpfeilern und Meereswellen" },
+  { src: "img/city-viewpoint.jpg", title: "Stadtblick", alt: "Blick auf eine Skyline durch einen Zaun mit Fernglas im Vordergrund" },
+  { src: "img/autumn-path.jpg", title: "Herbstlicher Waldweg", alt: "Nebeliger Waldweg mit rotem und orangem Herbstlaub" },
+  { src: "img/laptop-desk.jpg", title: "Arbeit am Laptop", alt: "Person tippt an einem Laptop auf einem Holztisch" },
+  { src: "img/beach-sunset.jpg", title: "Strand bei Sonnenuntergang", alt: "Menschen als Silhouetten am Strand bei goldenem Sonnenuntergang" },
+  { src: "img/lake-tree.jpg", title: "Baum im See", alt: "Einzelner Baum im blauen See vor schneebedeckten Bergen" },
+  { src: "img/white-heels.jpg", title: "Weisse High Heels", alt: "Weisse High Heels vor einer roten Wand mit Farbspritzern" },
+  { src: "img/harbor-view.jpg", title: "Hafenansicht", alt: "Hafen mit Boot im Vordergrund und Gebaeuden am Ufer" },
+  { src: "img/brick-building.jpg", title: "Backsteingebaeude", alt: "Schwarzweiss-Foto eines Backsteinhauses mit Feuerleiter" },
+  { src: "img/flower-vase.jpg", title: "Blumenvase", alt: "Glasvase mit weissen Blueten auf einem Tisch vor dem Balkon" }
 ];
 
 let currentIndex = 0;
